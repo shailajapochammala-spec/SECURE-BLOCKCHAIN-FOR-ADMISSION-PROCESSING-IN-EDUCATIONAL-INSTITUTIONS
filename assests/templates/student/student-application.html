@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+    <!-- Basic -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">   
+   
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+ 
+     <!-- Site Metas -->
+    <title>Blockchain-Based Admission Processing in Educational Institutions</title>  
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="{% static 'main/images/favicon.ico' %}" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="{% static 'main/images/apple-touch-icon.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+    <!-- ALL VERSION CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/versions.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/responsive.css' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/custom.css' %}">
+
+    <!-- Modernizer for Portfolio -->
+    <script src="{% static 'main/js/modernizer.js' %}"></script>
+    
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+<style>
+    .card-registration .select-input.form-control[readonly]:not([disabled]) {
+font-size: 1rem;
+line-height: 2.15;
+padding-left: .75em;
+padding-right: .75em;
+}
+.card-registration .select-arrow {
+top: 13px;
+}
+</style>
+</head>
+<body class="host_version" style="background-color: rgb(251, 207, 153);"> 
+
+	<!-- Modal -->
+{% if messages %}              
+{% for message in messages %}
+   {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+       <script>swal({
+         title: "Warning!",
+         text: "{{message}}",
+         icon: "warning",
+         button: "OK",
+       });
+       </script>
+    
+     {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+       <script>swal({
+         title: "Info :)",
+         text: "{{message}}",
+         icon: "info",
+         button: "OK",
+       });
+   </script>
+   {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+   <script>swal({
+   title: "Error :)",
+   text: "{{message}}",
+   icon: "error",
+   button: "OK",
+   });
+   </script>
+   {% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+   <script>swal({
+   title: "Success :)",
+   text: "{{message}}",
+   icon: "success",
+   button: "OK",
+   });
+   </script>
+     {% endif %}              
+     {% endfor %} 
+   {% endif %}
+	
+    <!-- LOADER -->
+	<div id="preloader">
+		<div class="loader-container">
+			<div class="progress-br float shadow">
+				<div class="progress__item"></div>
+			</div>
+		</div>
+	</div>
+	<!-- END LOADER -->	
+<script type="text/javascript">
+  function validation(){
+    var name = document.myform.name;
+    var father = document.myform.father;
+    var mobile = document.myform.mobile;
+    var email = document.myform.email;
+    var emailpattern = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([com\co\.\in])+$/; // to validate email id
+    var number = /[0-9]/; 
+    var letter = /[a-z]/;
+    var upper = /[A-z]/;
+    var country = document.myform.country;
+    var religion = document.myform.religion;
+    var aadhar = document.myform.aadhar;
+    var city = document.myform.city;
+    var certificates = document.myform.certificates;
+    var Last_qualifications = document.myform.Last_qualifications;
+
+    
+    if (name.value == "") {
+    alert('Please enter the name')
+    name.focus();
+    return false;
+    }
+    if (father.value == "") {
+    alert('Please enter the father name')
+    father.focus();
+    return false;
+    }
+    if (mobile.value == "") {
+    alert('Please enter the mobile no.')
+    mobile.focus();
+    return false;
+    }
+    if (mobile.value.length !=10){
+    alert('Invalid mobile no')
+    mobile.focus();
+    return false;
+    }
+    if (mobile.value.match(letter)){
+    alert('Invalid mobile no')
+    mobile.focus();
+    return false;
+    }
+    if (mobile.value.match(upper)){
+    alert('Invalid mobile no')
+    mobile.focus();
+    return false;
+    }
+    if (email.value == "") {
+    alert('Please enter the email')
+    email.focus();
+    return false;
+    }
+    if (!email.value.match(emailpattern)){
+    alert("Invalid email format")
+    email.focus();
+    return false;
+    }
+    if (country.value == "") {
+    alert('Please enter the country name')
+    country.focus();
+    return false;
+    }
+    if (religion.value == "") {
+    alert('Please enter the religion')
+    religion.focus();
+    return false;
+    }
+    if (aadhar.value == "") {
+    alert('select the aadhar identity')
+    aadhar.focus();
+    return false;
+    }
+    if (city.value == "") {
+    alert('Please enter the city name')
+    city.focus();
+    return false;
+    }
+    if (certificates.value == "") {
+    alert('select the certificates')
+    certificates.focus();
+    return false;
+    }
+    if (Last_qualifications.value == "") {
+    alert('select the Last_qualifications')
+    Last_qualifications.focus();
+    return false;
+    }
+
+    
+  }
+
+</script>
+    <!-- Start header -->
+	<header class="top-navbar">
+		<nav class="navbar navbar-expand-lg navbar-light bg-light">
+			<div class="container-fluid">
+        <img src="{% static 'main/images/logo.png' %}" class="display:inline;" style="width:80px;" alt="" />
+        <h3 style="color: blanchedalmond;"><b><i>ADMISSION PROCESSING</i></b></h3>
+				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbars-host" aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbars-host">
+					<ul class="navbar-nav ml-auto">
+						<li class="nav-item "><a class="nav-link" href="{% url 'student_dashboard' %}">Dashboard</a></li>
+						<li class="nav-item active"><a class="nav-link" href="{% url 'student_courses' %}">Courses</a></li>
+						<!-- <li class="nav-item "><a class="nav-link" href="student-application.html">Apply Form</a></li> -->
+                        <li class="nav-item"><a class="nav-link" href="{% url 'student_myprofile' %}">My Profile</a></li>
+						<li class="nav-item"><a class="nav-link" href="{% url 'main_home' %}">log out</a></li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<!-- End header -->
+	
+	<div class="all-title-box">
+		<div class="container text-center">
+			<h1>students Courses<span class="m_1"></span></h1>
+		</div>
+	</div>
+    <section class=" ">
+      <form method="post" name="myform" enctype="multipart/form-data" action="" onsubmit="return validation()">
+        {% csrf_token %}
+  <div class="container py-5 ">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col">
+        <div class="card card-registration my-4"  >
+          <div class="row g-0 py-5">
+            <div class="col-xl-4 d-none d-xl-block">
+              <img src="https://www.thoughtco.com/thmb/PCVPjqDcfiY4az_kycvn-EJA-e8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/swarthmore-college-Eric-Behrens-flickr-5706ffe35f9b581408d48cb3.jpg"
+                alt="Sample photo" class="img-fluid mx-4 mt-5 "
+                style="border-top-left-radius: .25rem; height: 600px; width: 400px; border-bottom-left-radius: .25rem;" />
+            </div>
+            <div class="col-xl-8">
+              <div class=" p-md-5 text-black">
+                <h1 class="mb-5 text-uppercase"><b><i>Student Applications form </i></b></h1>
+
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <div class="form-outline">
+                      <input type="text" name="name" id="form3Example1m" value="{{student.name}}" class="form-control form-control-lg" />
+                      <label class="form-label" for="form3Example1m">Your name</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <div class="form-outline">
+                      <input type="text" id="form3Example1n" value="{{student.father}}" name="father" class="form-control form-control-lg" />
+                      <label class="form-label" for="form3Example1n">Father name</label>
+                    </div>
+                  </div>
+                </div>
+                
+
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <div class="form-outline">
+                      <input type="text" id="form3Example1m1" value="{{student.phone}}" name="mobile" class="form-control form-control-lg" />
+                      <label class="form-label" for="form3Example1m1">Mobile no.</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <div class="form-outline">
+                      <input type="email" id="form3Example1n1" name="email" value="{{student.email}}" class="form-control form-control-lg" />
+                      <label class="form-label" for="form3Example1n1">Email</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-outline mb-4 col-6">
+                        <input type="text" id="form3Example90" value="" name="country" class="form-control form-control-lg" />
+                        <label class="form-label" for="form3Example90">Country </label>
+                      </div>
+                      <div class="form-outline mb-4 col-6">
+                        <input type="text" id="form3Example90" value="" name="religion" class="form-control form-control-lg" />
+                        <label class="form-label" for="form3Example90">Religion </label>
+                      </div>
+                </div>
+
+                <div class="row">
+
+                  {% comment %} <h3 class="mb-0 me-4 col-2">Gender: </h3> {% endcomment %}
+
+                  <div class="form-outline mb-4 col-6">
+                    
+                    <input class="form-control form-control-lg" name="gender" value="{{student.gender}}" for="femaleGender"/ readonly>
+                    <label class="form-label">Gender:</label>
+                  </div>
+
+                  
+                  <div class="form-outline mb-4 col-6">
+                    <input type="file" id="form3Example90" name="aadhar"  class="form-control form-control-lg" />
+                    <label class="form-label" for="form3Example90">Aadhaar Identity </label>
+                  </div>
+              </div>
+
+                <div class="row">
+                    <div class="form-outline mb-4 col-6">
+                        <input type="text" id="form3Example90" value="{{student.city}}" name="city" class="form-control form-control-lg" />
+                        <label class="form-label" for="form3Example90">City </label>
+                      </div>
+                    <div class="col-md-6 mb-4 pb-2">
+                      <input type="text" id="form3Example90" placeholder="" name="course" value="{{data.course}}" class="form-control form-control-lg" readonly/>
+                      <label class="form-label" for="form3Example90">Course </label>
+                    </div>
+                    <div class="form-outline mb-4 col-6">
+                      <input type="file" id="form3Example90" name="certificates" value="" class="form-control form-control-lg" />
+                      <label class="form-label" for="form3Example90">certificates of qualifications</label>
+                    </div>
+                    <div class="form-outline mb-4 col-6">
+                      <input type="file" id="form3Example90" name="Last_qualifications" value="" class="form-control form-control-lg" />
+                      <label class="form-label" for="form3Example90">Last qualifications</label>
+                    </div>
+                </div>
+                <center>
+                <div class="d-flex justify-content-end pt-3">
+                  <button type="submit"  class="btn btn-warning btn-lg ms-2">Submit form</button>
+                </div>
+              </center>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+      </form>
+</section>
+
+	
+<footer class="footer">
+  <div class="container">
+      <div class="row">
+          <div class="col-lg-4 col-md-4 col-xs-12">
+              <div class="widget clearfix">
+                  <div class="widget-title">
+                      <h3>Students Applications</h3>
+                  </div>
+                  <p> Integer rutrum ligula eu dignissim laoreet. Pellentesque venenatis nibh sed tellus faucibus bibendum. Sed fermentum est vitae rhoncus molestie. Cum sociis natoque penatibus et magnis dis montes.</p>   
+      <div class="footer-right">
+        <ul class="footer-links-soi">
+          <li><a href=""><i class="fa fa-facebook"></i></a></li>
+          <li><a href=""><i class="fa fa-github"></i></a></li>
+          <li><a href=""><i class="fa fa-twitter"></i></a></li>
+          <li><a href=""><i class="fa fa-dribbble"></i></a></li>
+          <li><a href=""><i class="fa fa-pinterest"></i></a></li>
+        </ul><!-- end links -->
+      </div>						
+              </div><!-- end clearfix -->
+          </div><!-- end col -->
+
+  <div class="col-lg-4 col-md-4 col-xs-12">
+              <div class="widget clearfix">
+                  <div class="widget-title">
+                      <h3>Information Link</h3>
+                  </div>
+                  <ul class="footer-links">
+                      <li><a href="{% url 'student_dashboard' %}">Dashboard</a></li>
+                      <li><a href="{% url 'student_courses' %}">Courses</a></li>
+                      <li><a  href="{% url 'student_myprofile' %}">My Profile</a></li>
+        <li><a  href="{% url 'main_home' %}">log out</a></li>
+                  </ul><!-- end links -->
+              </div><!-- end clearfix -->
+          </div><!-- end col -->
+  
+          <div class="col-lg-4 col-md-4 col-xs-12">
+              <div class="widget clearfix">
+                  <div class="widget-title">
+                      <h3>Contact Details</h3>
+                  </div>
+
+                  <ul class="footer-links">
+                      <li><a href="mailto:#">projects@manacinfotech.com</a></li>
+                      <li><a href="#">https://www.manacinfotech.com/</a></li>
+                      <li>Hyderabad, Telangana </li>
+                      <li>+91 9246160958</li>
+                  </ul><!-- end links -->
+              </div><!-- end clearfix -->
+          </div><!-- end col -->
+  
+      </div><!-- end row -->
+  </div><!-- end container -->
+</footer><!-- end footer -->
+
+<div class="copyrights">
+  <div class="container">
+      <div class="footer-distributed">
+          <div class="footer-center">                   
+              <p class="footer-company-name">All Rights Reserved. &copy; <a target="_blank" href="https://www.manacinfotech.com/">manacinfotech.com</a></p>
+          </div>
+      </div>
+  </div><!-- end container -->
+</div><!-- end copyrights -->
+    <a href="#" id="scroll-to-top" class="dmtop global-radius"><i class="fa fa-angle-up"></i></a>
+
+    <!-- ALL JS FILES -->
+    <script src="{% static 'main/js/all.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'main/js/custom.js' %}"></script>
+
+</body>
+</html>

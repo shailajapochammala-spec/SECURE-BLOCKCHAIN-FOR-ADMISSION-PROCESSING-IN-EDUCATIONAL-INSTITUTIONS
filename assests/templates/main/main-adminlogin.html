@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+    <!-- Basic -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">   
+   
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+ 
+     <!-- Site Metas -->
+    <title>Blockchain-Based Admission Processing in Educational Institutions</title>  
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="{% static 'main/images/favicon.ico' %}" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="{% static 'main/images/apple-touch-icon.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+    <!-- ALL VERSION CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/versions.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/responsive.css' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/custom.css' %}">
+
+    <!-- Modernizer for Portfolio -->
+    <script src="{% static 'main/js/modernizer.js' %}"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+<style>
+	html {
+  height: 100%;
+}
+body {
+  margin:0;
+  padding:0;
+  font-family: sans-serif;
+  background-color: rgb(142, 176, 153);
+}
+
+.login-box {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  padding: 40px;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,.5);
+  box-sizing: border-box;
+  box-shadow: 0 15px 25px rgba(0,0,0,.6);
+  border-radius: 10px;
+}
+
+.login-box h2 {
+  margin: 0 0 30px;
+  padding: 0;
+  color: #fff;
+  text-align: center;
+}
+
+.login-box .user-box {
+  position: relative;
+}
+
+.login-box .user-box input {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  margin-bottom: 30px;
+  border: none;
+  border-bottom: 1px solid #fff;
+  outline: none;
+  background: transparent;
+}
+.login-box .user-box label {
+  position: absolute;
+  top:0;
+  left: 0;
+  padding: 10px 0;
+  font-size: 16px;
+  color: #fff;
+  pointer-events: none;
+  transition: .5s;
+}
+
+.login-box .user-box input:focus ~ label,
+.login-box .user-box input:valid ~ label {
+  top: -20px;
+  left: 0;
+  color: #03e9f4;
+  font-size: 12px;
+}
+
+.login-box form button {
+  position: relative;
+  display: inline-block;
+  padding: 10px 20px;
+  color: #03e9f4;
+  font-size: 16px;
+  text-decoration: none;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: .5s;
+  margin-top: 40px;
+  letter-spacing: 4px
+}
+
+.login-box button:hover {
+  background: #03e9f4;
+  color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 0 5px #03e9f4,
+              0 0 25px #03e9f4,
+              0 0 50px #03e9f4,
+              0 0 100px #03e9f4;
+}
+
+.login-box button span {
+  position: absolute;
+  display: block;
+}
+
+.login-box button span:nth-child(1) {
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #03e9f4);
+  animation: btn-anim1 1s linear infinite;
+}
+
+@keyframes btn-anim1 {
+  0% {
+    left: -100%;
+  }
+  50%,100% {
+    left: 100%;
+  }
+}
+
+.login-box button span:nth-child(2) {
+  top: -100%;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #03e9f4);
+  animation: btn-anim2 1s linear infinite;
+  animation-delay: .25s
+}
+
+@keyframes btn-anim2 {
+  0% {
+    top: -100%;
+  }
+  50%,100% {
+    top: 100%;
+  }
+}
+
+.login-box button span:nth-child(3) {
+  bottom: 0;
+  right: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(270deg, transparent, #03e9f4);
+  animation: btn-anim3 1s linear infinite;
+  animation-delay: .5s
+}
+
+@keyframes btn-anim3 {
+  0% {
+    right: -100%;
+  }
+  50%,100% {
+    right: 100%;
+  }
+}
+
+.login-box button span:nth-child(4) {
+  bottom: -100%;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(360deg, transparent, #03e9f4);
+  animation: btn-anim4 1s linear infinite;
+  animation-delay: .75s
+}
+
+@keyframes btn-anim4 {
+  0% {
+    bottom: -100%;
+  }
+  50%,100% {
+    bottom: 100%;
+  }
+}
+
+
+</style>
+</head>
+<body class="host_version"> 
+  <script type="text/javascript">
+    function validation() {
+      var name = document.myform.name;
+      var password = document.myform.password;
+
+    if (name.value == "") {
+        alert('Please enter your name')
+        name.focus();
+        return false;
+        }
+    if (password.value == "") {
+    alert('Please enter your password')
+    password.focus();
+    return false;
+    }
+    }
+</script>
+	<!-- Modal -->
+	
+	<!-- END LOADER -->	
+
+    <!-- Start header -->
+    <header class="top-navbar">
+      <nav class="navbar navbar-expand-lg navbar-light bg-light main" >
+        <div class="container-fluid">
+                  
+          
+          <img src="{% static 'main/images/logo.png' %}" class="display:inline;" style="width:80px;" alt="" />
+          <h3 style="color: blanchedalmond;"><b><i>ADMISSION PROCESSING</i></b></h3>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+             
+          <button class="navbar-toggler " type="button" data-toggle="collapse" data-target="#navbars-host" aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="icon-bar"></span>
+                      <span class="icon-bar"></span>
+                      <span class="icon-bar"></span>
+          </button> 
+          <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item "><a class="nav-link" href="{% url 'main_home' %}">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'main_studentlogin' %}">Students</a></li>
+              <li class="nav-item active"><a class="nav-link" href="{% url 'main_adminlogin' %}">Admin</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'main_about' %}">About Us</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'main_contact' %}">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+	<!-- End header -->
+	
+	<div class="all-title-box">
+		<div class="container text-center">
+			<h1>Admin login<span class="m_1"></span></h1>
+		</div>
+	</div>
+	
+    
+	<div class="container mt-5 mb-5">
+		<div class="row">
+			<div class="col-12">
+	<div class="login-box" style="background-color:rgb(4, 20, 30);">
+		<h2>Login</h2>
+		<form class="form" name="myform" onsubmit="return validation()" method="post">
+      {% csrf_token %}
+		  <div class="user-box">
+			<input type="text" name="name" >
+			<label>Adminname</label>
+		  </div>
+		  <div class="user-box">
+			<input type="password" name="password" >
+			<label>Password</label>
+		  </div>
+		  <button style="background-color: #2f3e3f;" type="submit">
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			Submit
+		  </button>
+		</form>
+	  </div>
+	</div>
+	</div>
+	</div>
+  <footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-xs-12">
+                <div class="widget clearfix">
+                    <div class="widget-title">
+                        <h3>Admin login</h3>
+                    </div>
+                    <p> Integer rutrum ligula eu dignissim laoreet. Pellentesque venenatis nibh sed tellus faucibus bibendum. Sed fermentum est vitae rhoncus molestie. Cum sociis natoque penatibus et magnis dis montes.</p>   
+        <div class="footer-right">
+          <ul class="footer-links-soi">
+            <li><a href=""><i class="fa fa-facebook"></i></a></li>
+            <li><a href=""><i class="fa fa-github"></i></a></li>
+            <li><a href=""><i class="fa fa-twitter"></i></a></li>
+            <li><a href=""><i class="fa fa-dribbble"></i></a></li>
+            <li><a href=""><i class="fa fa-pinterest"></i></a></li>
+          </ul><!-- end links -->
+        </div>						
+                </div><!-- end clearfix -->
+            </div><!-- end col -->
+
+    <div class="col-lg-4 col-md-4 col-xs-12">
+                <div class="widget clearfix">
+                    <div class="widget-title">
+                        <h3>Information Link</h3>
+                    </div>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'main_home' %}">Home</a></li>
+                        <li><a href="{% url 'main_studentlogin' %}">Students</a></li>
+                        <li><a  href="{% url 'main_adminlogin' %}">Admin</a></li>
+          <li><a href="{% url 'main_about' %}">About Us</a></li>
+          <li><a href="{% url 'main_contact' %}">Contact Us</a></li>
+                    </ul><!-- end links -->
+                </div><!-- end clearfix -->
+            </div><!-- end col -->
+    
+            <div class="col-lg-4 col-md-4 col-xs-12">
+                <div class="widget clearfix">
+                    <div class="widget-title">
+                        <h3>Contact Details</h3>
+                    </div>
+
+                    <ul class="footer-links">
+                        <li><a href="mailto:#">projects@manacinfotech.com</a></li>
+                        <li><a href="#">https://www.manacinfotech.com/</a></li>
+                        <li>Hyderabad, Telangana </li>
+                        <li>+91 9246160958</li>
+                    </ul><!-- end links -->
+                </div><!-- end clearfix -->
+            </div><!-- end col -->
+    
+        </div><!-- end row -->
+    </div><!-- end container -->
+</footer><!-- end footer -->
+
+<div class="copyrights">
+    <div class="container">
+        <div class="footer-distributed">
+            <div class="footer-center">                   
+                <p class="footer-company-name">All Rights Reserved. &copy; <a target="_blank" href="https://www.manacinfotech.com/">manacinfotech.com</a></p>
+            </div>
+        </div>
+    </div><!-- end container -->
+</div><!-- end copyrights -->
+
+    <a href="#" id="scroll-to-top" class="dmtop global-radius"><i class="fa fa-angle-up"></i></a>
+
+    <!-- ALL JS FILES -->
+    <script src="{% static 'main/js/all.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'main/js/custom.js' %}"></script>
+    {% if messages %}              
+    {% for message in messages %}
+       {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                 <script>swal({
+                   title: "Warning!",
+                   text: "{{message}}",
+                   icon: "warning",
+                   button: "OK",
+                 });
+               </script>
+            
+             {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+                 <script>swal({
+                   title: "Info :)",
+                   text: "{{message}}",
+                   icon: "info",
+                   button: "OK",
+                 });
+       </script>
+       {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+       <script>swal({
+         title: "Error :)",
+         text: "{{message}}",
+         icon: "error",
+         button: "OK",
+       });
+       </script>
+       {% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+       <script>swal({
+       title: "Success :)",
+       text: "{{message}}",
+       icon: "success",
+       button: "OK",
+       });
+       </script>
+             {% endif %}              
+           {% endfor %} 
+       {% endif %}
+</body>
+</html>

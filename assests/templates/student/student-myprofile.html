@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+    <!-- Basic -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">   
+   
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+ 
+     <!-- Site Metas -->
+    <title>Blockchain-Based Admission Processing in Educational Institutions</title>  
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="{% static 'main/images/favicon.ico' %}" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="{% static 'main/images/apple-touch-icon.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+    <!-- ALL VERSION CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/versions.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/responsive.css' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/custom.css' %}">
+
+    <!-- Modernizer for Portfolio -->
+    <script src="{% static 'main/js/modernizer.js' %}"></script>
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script>
+        $(document).ready(function() {
+    
+        
+    var readURL = function(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+    
+            reader.onload = function (e) {
+                $('.avatar').attr('src', e.target.result);
+            }
+    
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    
+    
+    $(".file-upload").on('change', function(){
+        readURL(this);
+    });
+    });
+    </script>
+       
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+<style>
+   
+</style>
+<script type="text/javascript">
+    function validation(){
+      var first_name = document.myform.first_name;
+      var father_name = document.myform.father_name;
+      var date = document.myform.date;
+      var mobile = document.myform.mobile;
+      var city = document.myform.city;
+      var number = /[0-9]/; 
+      var letter = /[a-z]/;
+      var upper = /[A-z]/;
+      
+
+        if (first_name.value == "") {
+        alert('Please enter the name')
+        first_name.focus();
+        return false;
+        }
+        if (father_name.value == "") {
+        alert('Please enter father name')
+        father_name.focus();
+        return false;
+        }
+        if (date.value == "") {
+        alert('Please enter the date')
+        date.focus();
+        return false;
+        }
+        if (mobile.value == "") {
+        alert('Please enter the mobile no.')
+        mobile.focus();
+        return false;
+        }
+        if (mobile.value.length !=10){
+        alert('Invalid mobile no')
+        mobile.focus();
+        return false;
+        }
+        if (mobile.value.match(letter)){
+        alert('Invalid mobile no')
+        mobile.focus();
+        return false;
+        }
+        if (mobile.value.match(upper)){
+        alert('Invalid mobile no')
+        mobile.focus();
+        return false;
+        }
+        if (city.value == "") {
+        alert('Please enter your city')
+        city.focus();
+        return false;
+        }
+        
+    }
+</script>
+</head>
+<body class="host_version" style="background-color: rgb(250, 251, 243);"> 
+
+	<!-- Modal -->
+	
+    <!-- LOADER -->
+	<div id="preloader">
+		<div class="loader-container">
+			<div class="progress-br float shadow">
+				<div class="progress__item"></div>
+			</div>
+		</div>
+	</div>
+	<!-- END LOADER -->	
+	{% if messages %}              
+				{% for message in messages %}
+				   {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+							 <script>swal({
+							   title: "Warning!",
+							   text: "{{message}}",
+							   icon: "warning",
+							   button: "OK",
+							 });
+						   </script>
+						
+						 {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+							 <script>swal({
+							   title: "Info :)",
+							   text: "{{message}}",
+							   icon: "info",
+							   button: "OK",
+							 });
+				   </script>
+				   {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+				   <script>swal({
+					 title: "Error :)",
+					 text: "{{message}}",
+					 icon: "error",
+					 button: "OK",
+				   });
+				   </script>
+				   {% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+				   <script>swal({
+				   title: "Success :)",
+				   text: "{{message}}",
+				   icon: "success",
+				   button: "OK",
+				   });
+				   </script>
+						 {% endif %}              
+					   {% endfor %} 
+				   {% endif %}
+    <!-- Start header -->
+    <header class="top-navbar">
+      <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+          <img src="{% static 'main/images/logo.png' %}" class="display:inline;" style="width:80px;" alt="" />
+          <h3 style="color: blanchedalmond;"><b><i>ADMISSION PROCESSING</i></b></h3>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbars-host" aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="icon-bar"></span>
+                      <span class="icon-bar"></span>
+                      <span class="icon-bar"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbars-host">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item "><a class="nav-link" href="{% url 'student_dashboard' %}">Dashboard</a></li>
+              <li class="nav-item "><a class="nav-link" href="{% url 'student_courses' %}">Courses</a></li>
+              <!-- <li class="nav-item "><a class="nav-link" href="student-application.html">Apply Form</a></li> -->
+                          <li class="nav-item active"><a class="nav-link" href="{% url 'student_myprofile' %}">My Profile</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'main_home' %}">log out</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+	<!-- End header -->
+	
+	<div class="all-title-box">
+		<div class="container text-center">
+			<h1>My Profile<span class="m_1"></span></h1>
+		</div>
+	</div>
+    <div class="card">
+  <div class="container bootstrap snippet">
+    <div class="row">
+          <div class="col-sm-10 mt-3"><h1><b><i>Upload a  Photo...</i></b></h1></div>
+        <div class="col-sm-2"><a href="/users" class="pull-right"><img  src=""></a></div>
+    </div>
+    <form class="form" name="myform" enctype="multipart/form-data" method="post" action="" onsubmit="return validation()">
+        {% csrf_token %}
+    <div class="row">
+          <div class="col-sm-3"><!--left col-->
+              
+
+      <div class="text-center">
+        <img style="border-radius:120px; height:200px; width:200px;" src="/media/{{user.photo}}" class="avatar img-circle img-thumbnail" alt="">
+        <h6></h6>
+        <input type="file" name="file" class="text-center center-block file-upload">
+      </div></hr><br>
+
+               
+          
+          
+        </div><!--/col-3-->
+        <div class="col-sm-9 col-lg-4">
+          <div class="tab-content">
+            <div class="tab-pane active" id="home">
+                <hr>
+                
+                      <div class="form-group">
+                          
+                          <div class="col-xs-6">
+                              <label for="first_name "><h5>First name</h5></label>
+                              <input type="text" class="form-control " value="{{user.name}}" name="first_name" id="first_name" >
+                          </div>
+                      </div>
+                      <div class="form-group">
+                          
+                          <div class="col-xs-6">
+                            <label for="last_name"><h5>Father Name</h3></label>
+                              <input type="text" class="form-control" value="{{user.father}}" name="father_name" id="last_name" >
+                          </div>
+                      </div>
+          
+                      <div class="form-group">
+                        <div class="col-xs-6">
+                           <label for="date"><h5>Date Of Birth</h5></label>
+                            <input type="date" class="form-control" name="date" id="date" value="{{user.date_of_birth}}" >
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-9 col-lg-4">
+            <div class="tab-content">
+              <div class="tab-pane active" id="home">
+                <hr>
+        <div class="form-group">
+            <div class="col-xs-6">
+               <label for="mobile"><h5>Mobile</h3></label>
+                <input type="text" class="form-control" value="{{user.phone}}" name="mobile" id="mobile">
+            </div>
+        </div>
+        <div class="form-group">
+            
+            <div class="col-xs-6">
+                <label for="email"><h5>Email</h3></label>
+                <input type="email" class="form-control" value="{{user.email}}" name="email" id="email" /readonly>
+            </div>
+        </div>
+        <div class="form-group">
+            
+            <div class="col-xs-6">
+                <label for="email"><h5>Location</h5></label>
+                <input type="text" class="form-control" value="{{user.city}}" name="city" id="location" >
+            </div>
+        </div>
+                      
+                      
+    </form>
+             
+             
+              </div>
+               
+              </div><!--/tab-pane-->
+          </div><!--/tab-content-->
+         
+         <div class="container"> 
+            <div class="row">
+            <div class="col-12">
+                
+                <center>
+                   <button class="btn btn-lg btn-success mb-3 " style="width:200px; border-radius:50px" type="submit"><i class="glyphicon glyphicon-ok-sign"></i> Upload</button>
+                </center>   
+                </div>
+             </div>
+            </div>
+   
+
+        </div><!--/col-9-->
+    </div><!--/row-->
+</div>
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-xs-12">
+                <div class="widget clearfix">
+                    <div class="widget-title">
+                        <h3>My Profile</h3>
+                    </div>
+                    <p> Integer rutrum ligula eu dignissim laoreet. Pellentesque venenatis nibh sed tellus faucibus bibendum. Sed fermentum est vitae rhoncus molestie. Cum sociis natoque penatibus et magnis dis montes.</p>   
+                    <div class="footer-right">
+                        <ul class="footer-links-soi">
+                            <li><a href=""><i class="fa fa-facebook"></i></a></li>
+                            <li><a href=""><i class="fa fa-github"></i></a></li>
+                            <li><a href=""><i class="fa fa-twitter"></i></a></li>
+                            <li><a href=""><i class="fa fa-dribbble"></i></a></li>
+                            <li><a href=""><i class="fa fa-pinterest"></i></a></li>
+                        </ul><!-- end links -->
+                    </div>						
+                </div><!-- end clearfix -->
+            </div><!-- end col -->
+
+            <div class="col-lg-4 col-md-4 col-xs-12">
+                <div class="widget clearfix">
+                    <div class="widget-title">
+                        <h3>Information Link</h3>
+                    </div>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'student_dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'student_courses' %}">Courses</a></li>
+                        <li><a  href="{% url 'student_myprofile' %}">My Profile</a></li>
+                        <li><a  href="{% url 'main_home' %}">log out</a></li>
+                    </ul><!-- end links -->
+                </div><!-- end clearfix -->
+            </div><!-- end col -->
+            
+            <div class="col-lg-4 col-md-4 col-xs-12">
+                <div class="widget clearfix">
+                    <div class="widget-title">
+                        <h3>Contact Details</h3>
+                    </div>
+
+                    <ul class="footer-links">
+                        <li><a href="mailto:#">projects@manacinfotech.com</a></li>
+                        <li><a href="#">https://www.manacinfotech.com/</a></li>
+                        <li>Hyderabad, Telangana </li>
+                        <li>+91 9246160958</li>
+                    </ul><!-- end links -->
+                </div><!-- end clearfix -->
+            </div><!-- end col -->
+            
+        </div><!-- end row -->
+    </div><!-- end container -->
+</footer><!-- end footer -->
+
+<div class="copyrights">
+    <div class="container">
+        <div class="footer-distributed">
+            <div class="footer-center">                   
+                <p class="footer-company-name">All Rights Reserved. &copy; <a target="_blank" href="https://www.manacinfotech.com/">manacinfotech.com</a></p>
+            </div>
+        </div>
+    </div><!-- end container -->
+</div><!-- end copyrights -->
+
+    <a href="#" id="scroll-to-top" class="dmtop global-radius"><i class="fa fa-angle-up"></i></a>
+
+    <!-- ALL JS FILES -->
+    <script src="{% static 'main/js/all.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'main/js/custom.js' %}"></script>
+
+</body>
+</html>
